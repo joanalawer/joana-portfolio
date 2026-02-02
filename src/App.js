@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Github, Linkedin, Twitter, Mail, Globe, ChevronUp, BarChart3, Code2, MessageSquare, Heart } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Twitter, Mail, Globe, ChevronUp, BarChart3, Code2, Heart } from 'lucide-react';
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -20,7 +20,7 @@ const ContactForm = () => {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      // const data = await response.json();
 
       if (response.ok) {
         setStatus('success');
@@ -85,8 +85,6 @@ export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
-  const [isWebDevModalOpen, setIsWebDevModalOpen] = useState(false);
-  const [isNlpModalOpen, setIsNlpModalOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -257,7 +255,7 @@ export default function Portfolio() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="group text-center p-8 rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 hover:shadow-xl transition-all transform hover:-translate-y-2 cursor-pointer" onClick={() => setIsWebDevModalOpen(true)}>
+            <div className="group text-center p-8 rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 hover:shadow-xl transition-all transform hover:-translate-y-2 cursor-pointer">
               <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                 <Code2 size={32} className="text-white"/>
               </div>
